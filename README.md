@@ -72,3 +72,15 @@ Repository lưu trữ mã nguồn package và tài liệu; **không phải bản
 ## 9. Giấy phép
 
 Dự án được công bố theo giấy phép MIT. Xem [LICENSE](LICENSE).
+
+
+## 10. Hồ sơ sáng kiến năm 2026
+
+Bộ hồ sơ dự thảo được lưu trong thư mục [innovation-2026](innovation-2026/):
+
+- [Đề xuất sáng kiến](innovation-2026/DE_XUAT_SANG_KIEN.md)
+- [Mô tả giải pháp theo Phụ lục 01](innovation-2026/MO_TA_GIAI_PHAP.md)
+- [Danh mục minh chứng cần thu thập](innovation-2026/MINH_CHUNG.md)
+- [Biểu mẫu đánh giá hiệu quả áp dụng](innovation-2026/HIEU_QUA_AP_DUNG.md)
+
+Các nội dung cần tác giả xác nhận được để trong ngoặc vuông hoặc ghi rõ là cần bổ sung. Không sử dụng số liệu hiệu quả giả định làm kết quả thực tế.
