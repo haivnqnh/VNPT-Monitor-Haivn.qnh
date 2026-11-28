@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VNPT Monitor Core v7.0</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+<div class="brand">
+<h1>VNPT Monitor Core Haivn.QNH</h1>
+<p>Bảng điều khiển giám sát mạng</p>
+</div>
+
+<div>
+<div id="timestamp">--</div>
+<div>v7.0</div>
+</div>
+
+</header>
+
+<main class="container">
+
+<section class="panel">
+
+<h2>Chất lượng Internet</h2>
+
+<h3>Hiệu năng</h3>
+
+<div class="info-grid">
+
+<div>
+Ping Level
+<span id="perfPingLevel">--</span>
+</div>
+
+<div>
+Gateway Level
+<span id="perfGatewayLevel">--</span>
+</div>
+
+<div>
+WiFi Level
+<span id="perfWifiLevel">--</span>
+</div>
+
+<div>
+Tổng thể
+<span id="perfStatus">--</span>
+</div>
+
+</div>
+
+<div class="kv-grid">
+
+<div>Độ trễ Ping</div>
+<div id="perfPingLatency">--</div>
+
+<div>Ping Jitter</div>
+<div id="perfPingJitter">--</div>
+
+<div>Packet Loss</div>
+<div id="perfPingLoss">--</div>
+
+<div>Độ trễ Gateway</div>
+<div id="perfGatewayLatency">--</div>
+
+<div>Gateway Jitter</div>
+<div id="perfGatewayJitter">--</div>
+
+<div>Gateway Loss</div>
+<div id="perfGatewayLoss">--</div>
+
+<div>WiFi TX Rate</div>
+<div id="perfWifiTX">--</div>
+
+<div>WiFi RX Rate</div>
+<div id="perfWifiRX">--</div>
+
+<div>Nhiễu WiFi</div>
+<div id="perfWifiNoise">--</div>
+
+</div>
+
+<div class="metric">
+<label>Ping</label>
+<div class="progress">
+<div id="pingBar" class="fill"></div>
+</div>
+<span id="pingLatency">--</span>
+</div>
+
+<div class="metric">
+<label>Jitter</label>
+<div class="progress">
+<div id="jitterBar" class="fill"></div>
+</div>
+<span id="pingJitter">--</span>
+</div>
+
+<div class="metric">
+<label>Packet Loss</label>
+<div class="progress">
+<div id="lossBar" class="fill"></div>
+</div>
+<span id="pingLoss">--</span>
+</div>
+
+<div class="info-grid">
+<div>Gateway <span id="gatewayLatency">--</span></div>
+<div>DNS <span id="dnsStatus">--</span></div>
+<div>HTTP <span id="httpStatus">--</span></div>
+</div>
+
+</section>
+
+<section class="panel">
+
+<h2>WiFi</h2>
+
+<div class="kv-grid">
+
+<div>Tên WiFi (SSID)</div>
+<div id="wifiSSID2">--</div>
+
+<div>Giao diện</div>
+<div id="wifiInterface">--</div>
+
+<div>Channel</div>
+<div id="wifiChannel">--</div>
+
+<div>Tần số</div>
+<div id="wifiFrequency">--</div>
+
+<div>TX Rate</div>
+<div id="wifiTX">--</div>
+
+<div>RX Rate</div>
+<div id="wifiRX">--</div>
+
+<div>Noise</div>
+<div id="wifiNoise">--</div>
+
+</div>
+
+</section>
+
+
+
+<section class="panel">
+
+<h2>History</h2>
+
+<div class="history-toolbar">
+
+    <div>
+        <label>History</label>
+        <select id="historyLimit">
+            <option value="50">50 points</option>
+            <option value="100" selected>100 points</option>
+            <option value="200">200 points</option>
+            <option value="500">500 points</option>
+        </select>
+    </div>
+
+    <div id="historyRecords">
+        -- records
+    </div>
+
+</div>
+
+<div class="history-grid">
+
+    <div class="history-card">
+        <h3>Độ trễ Ping</h3>
+        <canvas id="historyPing"></canvas>
+    </div>
+
+    <div class="history-card">
+        <h3>Jitter</h3>
+        <canvas id="historyJitter"></canvas>
+    </div>
+
+    <div class="history-card">
+        <h3>Packet Loss</h3>
+        <canvas id="historyLoss"></canvas>
+    </div>
+
+    <div class="history-card">
+        <h3>Memory Usage</h3>
+        <canvas id="historyMemory"></canvas>
+    </div>
+
+    <div class="history-card">
+        <h3>CPU Load</h3>
+        <canvas id="historyCPU"></canvas>
+    </div>
+
+</div>
+
+</section>
+<!-- SERVICE QUALITY -->
+<section class="panel service-quality-panel">
+
+    <div class="panel-header">
+        <h2>Service Quality</h2>
+        <span id="sqStatus" class="status-badge">--</span>
+    </div>
+
+    <div class="sq-overview">
+
+        <div class="sq-card sq-score-card">
+            <div class="sq-label">TỔNG ĐIỂM</div>
+            <div id="sqScore" class="sq-value">--</div>
+            <div id="sqOverallStatus" class="sq-status">--</div>
+        </div>
+
+        <div class="sq-card">
+            <div class="sq-label">NỘI ĐỊA</div>
+            <div id="sqDomesticScore" class="sq-value">--</div>
+            <div id="sqDomesticStatus" class="sq-status">--</div>
+        </div>
+
+        <div class="sq-card">
+            <div class="sq-label">QUỐC TẾ</div>
+            <div id="sqInternationalScore" class="sq-value">--</div>
+            <div id="sqInternationalStatus" class="sq-status">--</div>
+        </div>
+
+        <div class="sq-card">
+            <div class="sq-label">BEST SERVICE</div>
+            <div id="sqBestService" class="sq-service">--</div>
+        </div>
+
+        <div class="sq-card">
+            <div class="sq-label">WORST SERVICE</div>
+            <div id="sqWorstService" class="sq-service">--</div>
+        </div>
+
+    </div>
+
+    <div class="sq-metrics">
+
+        <div class="sq-metric">
+            <span>Nội địa Latency</span>
+            <strong id="sqDomesticLatency">--</strong>
+        </div>
+
+        <div class="sq-metric">
+            <span>Quốc tế Latency</span>
+            <strong id="sqInternationalLatency">--</strong>
+        </div>
+
+        <div class="sq-metric">
+            <span>Latency Spread</span>
+            <strong id="sqLatencySpread">--</strong>
+        </div>
+
+        <div class="sq-metric">
+            <span>Packet Loss</span>
+            <strong id="sqLoss">--</strong>
+        </div>
+
+        <div class="sq-metric">
+            <span>Route Divergence</span>
+            <strong id="sqRouteDivergence">--</strong>
+        </div>
+
+        <div class="sq-metric">
+            <span>Phân hóa tuyến</span>
+            <strong id="sqRouteLevel">--</strong>
+        </div>
+
+    </div>
+
+    <div class="sq-analysis">
+        <div class="sq-label">PHÂN TÍCH</div>
+        <div id="sqMessage">Đang tải dữ liệu...</div>
+    </div>
+
+    <div class="sq-services">
+
+        <div class="panel-header">
+            <h3>Service Matrix</h3>
+        </div>
+
+        <div class="table-wrap">
+            <table class="sq-table">
+                <thead>
+                    <tr>
+                        <th>Service</th>
+                        <th>Group</th>
+                        <th>Uplink</th>
+                        <th>Latency</th>
+                        <th>Jitter</th>
+                        <th>Loss</th>
+                        <th>Score</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="sqServicesBody">
+                    <tr>
+                        <td colspan="8">Đang tải...</td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+</section>
+</main>
+
+<footer>
+VNPT Monitor Core v7.0
+</footer>
+
+<script src="app.js"></script>
+
+</body>
+</html>

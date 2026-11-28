@@ -1,0 +1,14 @@
+VNPT Monitor Core v5.1.2-STABLE
+Package status: Packaging Draft - Not Production Verified
+Commands:
+  /status
+  /internet
+  /wifi
+  /events
+  /report HH:MM HH:MM
+  /clear
+  /uplinktest
+  /help
+Platform: ImmortalWrt / OpenWrt
+Shell: BusyBox ash / POSIX sh
+Web: uhttpd CGI

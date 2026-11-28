@@ -1,0 +1,33 @@
+#!/bin/sh
+# Service Quality configuration. Adjust interfaces for your router.
+SQ_BASE="/overlay/vnpt-monitor"
+SQ_CONNECT_TIMEOUT=5
+SQ_TOTAL_TIMEOUT=15
+SQ_SAMPLES=3
+SQ_BANDWIDTH_INTERVAL=7200
+SQ_DOWNLOAD_LIMIT=10485760
+SQ_LAN_IF="wan"
+# WiFi client interface is dynamically detected from network.interface.wwan.
+# This value is fallback only; update it if your router uses another interface.
+SQ_WIFI_IF="phy0-sta0"
+SQ_FACEBOOK="https://www.facebook.com/"
+SQ_INSTAGRAM="https://www.instagram.com/"
+SQ_ZALO="https://zalo.me/"
+SQ_TELEGRAM="https://telegram.org/"
+SQ_X="https://x.com/"
+SQ_DISCORD="https://discord.com/"
+SQ_CLOUDFLARE="https://www.cloudflare.com/"
+SQ_GOOGLE="https://www.google.com/"
+SQ_YOUTUBE="https://www.youtube.com/"
+SQ_NETFLIX="https://www.netflix.com/"
+SQ_SPOTIFY="https://www.spotify.com/"
+SQ_TIKTOK="https://www.tiktok.com/"
+SQ_CHATGPT="https://chatgpt.com/"
+SQ_RTT_COUNT=10
+SQ_PING_TIMEOUT=2
+SQ_PING_TARGET="1.1.1.1"
+export SQ_BASE SQ_CONNECT_TIMEOUT SQ_TOTAL_TIMEOUT SQ_SAMPLES
+export SQ_BANDWIDTH_INTERVAL SQ_DOWNLOAD_LIMIT SQ_LAN_IF SQ_WIFI_IF
+export SQ_FACEBOOK SQ_INSTAGRAM SQ_ZALO SQ_TELEGRAM SQ_X SQ_DISCORD
+export SQ_CLOUDFLARE SQ_GOOGLE SQ_YOUTUBE SQ_NETFLIX SQ_SPOTIFY SQ_TIKTOK SQ_CHATGPT
+export SQ_RTT_COUNT SQ_PING_TIMEOUT SQ_PING_TARGET

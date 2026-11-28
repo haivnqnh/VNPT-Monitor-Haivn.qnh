@@ -1,0 +1,10 @@
+Package: VNPT Monitor Core v5.1.2-STABLE (packaging draft)
+License: MIT
+Source: user-provided VNPT-Monitor-v5.1.2-source-clean.tar.gz
+Runtime root: /overlay/vnpt-monitor
+Web mount: /www/vnpt-monitor -> /overlay/vnpt-monitor/web
+CGI endpoints: dashboard.sh, health.sh, history.sh, service-quality.sh, events.sh
+Init services: vnpt-monitor, vnpt-telegramd
+Preserved user data: config/, cache/, history/, log/, report/
+Excluded: zero-byte placeholders, lib/.sh, unreferenced CGI stats.sh, unreferenced config/service-quality/targets.conf
+Note: package is not a verified production release; see README.md.

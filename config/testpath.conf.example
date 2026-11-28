@@ -1,0 +1,8 @@
+# Test path selection. AUTO probes LAN first and falls back to WiFi.
+TESTPATH_MODE="AUTO"
+TESTPATH_LAN_IF="wan"
+# Fallback only; runtime attempts to detect WWAN L3 device through ubus.
+TESTPATH_WIFI_IF="phy0-sta0"
+TESTPATH_PROBE_URL="https://www.google.com/generate_204"
+TESTPATH_CONNECT_TIMEOUT="4"
+TESTPATH_MAX_TIME="8"
