@@ -1,27 +1,65 @@
 # Khắc phục sự cố
 
-## Dashboard không mở
+## 1. Installer báo thiếu lệnh
 
-- Kiểm tra symlink `/www/vnpt-monitor` trỏ tới `/overlay/vnpt-monitor/web`.
-- Kiểm tra các symlink CGI trong `/www/cgi-bin/` trỏ tới `/overlay/vnpt-monitor/cgi/`.
-- Kiểm tra `uhttpd.main.home='/www'` và `uhttpd.main.cgi_prefix='/cgi-bin'`.
-- Kiểm tra quyền thực thi các CGI và log hệ thống.
+Installer kiểm tra `sh awk sed grep cut head tail date sleep logger curl ping ip ubus jsonfilter iw nslookup`.
 
-## Dashboard báo thiếu dữ liệu
+```sh
+for c in sh awk sed grep cut head tail date sleep logger curl ping ip ubus jsonfilter iw nslookup; do
+    command -v "$c" >/dev/null 2>&1 || echo "THIEU: $c"
+done
+```
 
-- Kiểm tra `/etc/init.d/vnpt-monitor status`.
-- Kiểm tra cấu hình `/overlay/vnpt-monitor/config/monitor.conf`.
-- Kiểm tra các lệnh phụ thuộc như `curl`, `ping`, `ip`, `ubus`, `jsonfilter`, `iw`.
+Bổ sung dependency phù hợp firmware và kiến trúc thiết bị. Installer không tự cài package.
 
-## Telegram không phản hồi
+## 2. Dashboard không mở
 
-- Xác nhận `TG_ENABLE=1`, token và chat ID đúng.
-- Kiểm tra DNS/Internet từ router.
-- Kiểm tra `/etc/init.d/vnpt-telegramd status` và log hệ thống.
-- Không đăng token bot lên nơi công khai.
+```sh
+ls -l /www/vnpt-monitor
+ls -l /www/cgi-bin/dashboard.sh
+```
 
-## AUTO không chọn được uplink
+Đường dẫn web dự kiến là `/www/vnpt-monitor -> /overlay/vnpt-monitor/web`. CGI endpoint được liên kết từ `/www/cgi-bin/` tới `/overlay/vnpt-monitor/cgi/`.
 
-- Kiểm tra interface LAN trong `testpath.conf` và `service-quality.conf`.
-- Kiểm tra `ubus call network.interface.wwan status` có trả về `l3_device` khi Wi-Fi uplink đang kết nối.
-- Kiểm tra route, địa chỉ IPv4 và khả năng truy cập URL probe.
+Kiểm tra cấu hình uHTTPd, quyền thực thi CGI và log hệ thống. Sao lưu trước khi thay đổi cấu hình uHTTPd.
+
+## 3. Dashboard thiếu dữ liệu
+
+```sh
+/etc/init.d/vnpt-monitor status
+ls -l /overlay/vnpt-monitor/cache/
+```
+
+Kiểm tra file `monitor.conf` và các lệnh phụ thuộc như `curl`, `ping`, `ip`, `ubus`, `jsonfilter`, `iw`.
+
+## 4. Telegram không phản hồi
+
+- Xác nhận `TG_ENABLE=1`.
+- Kiểm tra token và chat ID.
+- Kiểm tra Internet/DNS từ router.
+- Kiểm tra `/etc/init.d/vnpt-telegramd status`.
+- Không chia sẻ token nơi công khai.
+
+## 5. AUTO không chọn được uplink
+
+```sh
+cat /overlay/vnpt-monitor/config/testpath.conf
+cat /overlay/vnpt-monitor/config/service-quality.conf
+ubus call network.interface.wwan status
+ip -4 route show default
+```
+
+Mã nguồn ưu tiên lấy interface WWAN thực tế qua ubus, sau đó mới dùng interface fallback. Kiểm tra interface có địa chỉ IPv4, route và khả năng ping đích probe.
+
+## 6. Installer báo xung đột đường dẫn
+
+Installer từ chối ghi đè một số file hoặc symlink web/CGI đã tồn tại không đúng đích. Dừng cài đặt, xác định thành phần đang sở hữu đường dẫn. Không xóa file/symlink khi chưa rõ nguồn gốc.
+
+## 7. Thông tin cần cung cấp khi yêu cầu hỗ trợ
+
+- Model router, phiên bản ImmortalWrt/OpenWrt và kiến trúc.
+- Nội dung VERSION.
+- Thông báo lỗi đã loại bỏ thông tin nhạy cảm.
+- Trạng thái dịch vụ và các đường dẫn liên quan.
+
+Không gửi backup router, mật khẩu, Telegram Token, Chat ID hoặc dữ liệu cá nhân.
